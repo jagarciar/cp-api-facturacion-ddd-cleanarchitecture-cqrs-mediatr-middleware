@@ -20,7 +20,7 @@ namespace OrderManagement.Domain.Entities
             OrderNumber = orderNumber.Trim();
             Date = date;
             Type = type;
-            _orderItems = orderItems;
+            _orderItems.AddRange(orderItems);
             CalculateTotalAmount();
         }
 
