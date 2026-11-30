@@ -23,7 +23,7 @@ namespace OrderManagement.Application.Handlers
 
         public async Task<List<OrderResponse>> Handle(QueryGetAllOrders request, CancellationToken cancellationToken)
         {
-            var orders = await _orderRepository.GetAllOrders(cancellationToken);
+            var orders = await _orderRepository.GetAllOrdersAsync(cancellationToken);
             return _mapper.Map<List<OrderResponse>>(orders);
         }
     }
