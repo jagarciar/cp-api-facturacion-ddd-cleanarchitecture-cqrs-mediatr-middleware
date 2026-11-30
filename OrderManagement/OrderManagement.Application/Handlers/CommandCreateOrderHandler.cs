@@ -20,7 +20,7 @@ namespace OrderManagement.Application.Handlers
         public async Task<OrderResponse> Handle(CommandCreateOrder request, CancellationToken cancellationToken)
         {
             var order = _mapper.Map<Domain.Entities.Order>(request);
-            var createdOrder = await _orderRepository.CreateOrder(order, cancellationToken);
+            var createdOrder = await _orderRepository.CreateOrderAsync(order, cancellationToken);
             return _mapper.Map<OrderResponse>(createdOrder);
         }
     }

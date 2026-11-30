@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="OrderManagement.Application/OrderManagement.Application.csproj" />
   <Project Path="OrderManagement.Domain/OrderManagement.Domain.csproj" />
+  <Project Path="OrderManagement.Infraestructure/OrderManagement.Infraestructure.csproj" />
 </Solution>

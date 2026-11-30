@@ -20,13 +20,13 @@ namespace OrderManagement.Application.Handlers
 
         public async Task<OrderResponse> Handle(CommandUpdateStatusOrder request, CancellationToken cancellationToken)
         {
-            var order = await _orderRepository.GetOrderById(request.Id, cancellationToken);
+            var order = await _orderRepository.GetOrderByIdAsync(request.Id, cancellationToken);
             if(order == null)
             {
                 throw new ExceptionApplication($"Order with ID {request.Id} not found.");
             }
             order.UpdateStatus(request.Status);
-            var updatedOrder = await _orderRepository.UpdateOrder(order, cancellationToken);
+            var updatedOrder = await _orderRepository.UpdateOrderAsync(order, cancellationToken);
             return _mapper.Map<OrderResponse>(updatedOrder);
         }
     }
