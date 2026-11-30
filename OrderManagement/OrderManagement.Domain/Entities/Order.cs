@@ -16,7 +16,7 @@ namespace OrderManagement.Domain.Entities
         public Order(string orderNumber, DateOnly date, OrderType type, List<OrderItem> orderItems)
         {
             Validate(orderNumber, date, type, orderItems);
-            OrderNumber = orderNumber;
+            OrderNumber = orderNumber.Trim();
             Date = date;
             Type = type;
             OrderItems = orderItems;
