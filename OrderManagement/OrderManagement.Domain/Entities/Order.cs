@@ -7,39 +7,36 @@ namespace OrderManagement.Domain.Entities
     {
         public string OrderNumber { get; private set; }
         public DateOnly Date { get; private set; }
-        public OrderType Type { get; private set; }
-        public List<OrderItem> OrderItems { get; private set; }
+        public OrderStatus Type { get; private set; }
+        private readonly List<OrderItem> _orderItems = [];
+        public IReadOnlyCollection<OrderItem> OrderItems => _orderItems.AsReadOnly();
         public decimal TotalAmount { get; private set; }
 
         private Order() { } // For EF Core
 
-        public Order(string orderNumber, DateOnly date, OrderType type, List<OrderItem> orderItems)
+        public Order(string orderNumber, DateOnly date, OrderStatus type, List<OrderItem> orderItems)
         {
             Validate(orderNumber, date, type, orderItems);
             OrderNumber = orderNumber.Trim();
             Date = date;
             Type = type;
-            OrderItems = orderItems;
-            TotalAmount = CalculateTotalAmount();
+            _orderItems = orderItems;
+            CalculateTotalAmount();
         }
 
-        private decimal CalculateTotalAmount()
+        private void CalculateTotalAmount()
         {
-            decimal total = 0;
-            foreach (var item in OrderItems)
-            {
-                total += item.Quantity * item.UnitPrice;
-            }
-            return total;
+            TotalAmount = _orderItems.Sum(
+        item => item.Quantity * item.UnitPrice);
         }
 
-        private void Validate(string orderNumber, DateOnly date, OrderType type, List<OrderItem> orderItems)
+        private void Validate(string orderNumber, DateOnly date, OrderStatus type, List<OrderItem> orderItems)
         {
             if (string.IsNullOrWhiteSpace(orderNumber))
                 throw new ExceptionDomain("OrderNumber cannot be empty.");
             if (orderItems == null || orderItems.Count == 0)
                 throw new ExceptionDomain("Order must have at least one OrderItem.");
-            if(!Enum.IsDefined(typeof(OrderType), type))
+            if(!Enum.IsDefined(typeof(OrderStatus), type))
                 throw new ExceptionDomain("Invalid OrderType.");
         }
 

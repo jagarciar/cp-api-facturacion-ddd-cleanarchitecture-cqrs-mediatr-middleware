@@ -11,19 +11,16 @@ namespace OrderManagement.Domain.Entities
 
         private OrderItem() { } // For EF Core
 
-        public OrderItem(Guid orderId, Guid productId, int quantity, decimal unitPrice)
+        public OrderItem(Guid productId, int quantity, decimal unitPrice)
         {
-            Validate(orderId, productId, quantity, unitPrice);
-            OrderId = orderId;
+            Validate(productId, quantity, unitPrice);
             ProductId = productId;
             Quantity = quantity;
             UnitPrice = unitPrice;
         }
 
-        private void Validate(Guid orderId, Guid productId, int quantity, decimal unitPrice)
+        private void Validate(Guid productId, int quantity, decimal unitPrice)
         {
-            if (orderId == Guid.Empty)
-                throw new ExceptionDomain("OrderId cannot be empty.");
             if (productId == Guid.Empty)
                 throw new ExceptionDomain("ProductId cannot be empty.");
             if (quantity <= 0)

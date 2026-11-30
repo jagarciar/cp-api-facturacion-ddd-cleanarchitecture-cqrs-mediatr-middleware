@@ -1,6 +1,6 @@
 ﻿namespace OrderManagement.Domain.ValueObjects
 {
-    public enum OrderType
+    public enum OrderStatus
     {
         CREATED,
         IN_PROGRESS,
