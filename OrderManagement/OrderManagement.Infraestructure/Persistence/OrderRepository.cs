@@ -22,12 +22,12 @@ namespace OrderManagement.Infraestructure.Persistence
 
         public async Task<List<Order>> GetAllOrdersAsync(CancellationToken cancellationToken)
         {
-            return await _context.Orders.ToListAsync(cancellationToken);
+            return await _context.Orders.Include(o => o.OrderItems).ToListAsync(cancellationToken);
         }
 
         public async Task<Order?> GetOrderByIdAsync(Guid id, CancellationToken cancellationToken)
         {
-            return await _context.Orders.FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
+            return await _context.Orders.Include(o => o.OrderItems).FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
         }
 
         public async Task<Order> UpdateOrderAsync(Order order, CancellationToken cancellationToken)

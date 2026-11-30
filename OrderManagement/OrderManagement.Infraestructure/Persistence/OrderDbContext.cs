@@ -22,6 +22,12 @@ namespace OrderManagement.Infraestructure.Persistence
                 entity.HasKey(e => e.Id);
                 entity.Property(e => e.OrderNumber).IsRequired();
                 entity.HasIndex(e => e.OrderNumber).IsUnique();
+
+                entity.HasMany(e => e.OrderItems)
+                      .WithOne()
+                      .HasForeignKey("OrderId");
+
+                entity.Navigation(e => e.OrderItems).UsePropertyAccessMode(PropertyAccessMode.Field);
             });
 
         }
