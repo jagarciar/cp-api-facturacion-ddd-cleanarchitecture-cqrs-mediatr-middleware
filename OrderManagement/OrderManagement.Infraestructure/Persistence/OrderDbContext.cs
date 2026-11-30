@@ -22,12 +22,19 @@ namespace OrderManagement.Infraestructure.Persistence
                 entity.HasKey(e => e.Id);
                 entity.Property(e => e.OrderNumber).IsRequired();
                 entity.HasIndex(e => e.OrderNumber).IsUnique();
+                entity.Property(e => e.TotalAmount).HasPrecision(18, 2);
 
                 entity.HasMany(e => e.OrderItems)
                       .WithOne()
                       .HasForeignKey("OrderId");
 
                 entity.Navigation(e => e.OrderItems).UsePropertyAccessMode(PropertyAccessMode.Field);
+            });
+
+            modelBuilder.Entity<OrderItem>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.UnitPrice).HasPrecision(18, 2);
             });
 
         }
